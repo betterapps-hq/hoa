@@ -31,7 +31,8 @@ const preview: Preview = {
     }
   },
   initialGlobals: { theme: "light" },
-  parameters: { layout: "padded" }
+  // An accessibility problem fails the story's test (vitest.config.ts).
+  parameters: { layout: "padded", a11y: { test: "error" } }
 }
 
 export default preview

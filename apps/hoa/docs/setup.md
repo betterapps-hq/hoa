@@ -77,6 +77,14 @@ A component's stories sit next to it (`DocumentEncodingSteps.stories.tsx`) and g
 every state can be seen without running a build. Storybook builds with `.storybook/vite.config.ts`, the app's styles
 and React without the Worker.
 
+Every story is also a test: in headless Chromium it renders, does what its `play` says and passes an accessibility
+check. CI runs them after `pnpm verify`. To run them here, install the browser once, then test:
+
+```sh
+pnpm --filter hoa exec playwright install chromium
+pnpm --filter hoa exec vitest run --config .storybook/vitest.config.ts
+```
+
 To run the rulebook build or one encoding step against the cached fixtures, see
 [design/evaluation.md](design/evaluation.md).
 

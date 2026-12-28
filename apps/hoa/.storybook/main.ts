@@ -4,6 +4,7 @@ import type { StorybookConfig } from "@storybook/react-vite"
 // app's runs the Worker and TanStack Start, which a story doesn't need. Usage, from apps/hoa: pnpm storybook
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.tsx"],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-vitest"],
   framework: {
     name: "@storybook/react-vite",
     options: { builder: { viteConfigPath: ".storybook/vite.config.ts" } }

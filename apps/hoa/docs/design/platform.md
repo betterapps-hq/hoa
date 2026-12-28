@@ -327,7 +327,7 @@ Layout reads Word text. Azure is called with `fetch`, and ids come from `crypto.
 ## CI/CD
 
 Hosted on GitHub as a public repository, `betterapps-hq/hoa`. Everything runs in GitHub Actions, and a deploy only
-happens after `pnpm verify` passes. Both pipelines run it through the shared `ci-verify` template from
+happens after `pnpm verify` and the [story tests](../setup.md#5-run) pass. Both pipelines run them through the shared `ci-verify` template from
 [`betterapps-hq/pipelines`](https://github.com/betterapps-hq/pipelines), at `main`, so HOA gets each change as it merges,
 and set up their other jobs with its `setup` action.
 
