@@ -12,11 +12,17 @@ permissions:
   contents: read
 
 jobs:
-  # The required verification, `pnpm verify`, through the shared template. deploy.yml calls it the same way.
+  # The required verification, through the shared template. deploy.yml calls it the same way.
   verify:
     uses: betterapps-hq/pipelines/.github/workflows/ci-verify.yml@main
     with:
       concurrency-key: ${{ github.event.pull_request.number || github.run_id }}
+      # `pnpm verify`, then every story in a browser: it renders, does what its play says and passes an accessibility
+      # check (apps/hoa/.storybook/vitest.config.ts).
+      command: |
+        pnpm verify
+        pnpm --filter hoa exec playwright install --with-deps --only-shell chromium
+        pnpm --filter hoa exec vitest run --config .storybook/vitest.config.ts
       # Turborepo's remote cache, the one every monorepo shares (turbo.json signs its artifacts). Until the repository
       # has the TURBO_TOKEN and TURBO_REMOTE_CACHE_SIGNATURE_KEY secrets, Turbo uses only its local cache.
       env: |

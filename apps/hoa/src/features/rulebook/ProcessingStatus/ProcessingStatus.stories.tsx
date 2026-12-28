@@ -123,6 +123,8 @@ function State({ label, children }: { label: string; children: ReactNode }) {
 
 /** Processing from start to end, side by side: starting, partway, and done with parts skipped as the review says. */
 export const EveryState: Story = {
+  // The page shows one status at a time. Side by side, two landmarks share the name "Status".
+  parameters: { a11y: { config: { rules: [{ id: "landmark-unique", enabled: false }] } } },
   render: (args) => (
     <div className="flex flex-col gap-8">
       <State label="Starting">

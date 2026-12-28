@@ -41,8 +41,8 @@ The tools we reach for **first**. Prefer them before introducing an alternative 
 - ✅ **@testing-library/react**, **user-event**, **jest-dom** — component testing.
 - ◻️ **@playwright/test** — end-to-end browser tests.
 - ◻️ **msw** — API mocking.
-- ◻️ **Storybook** + **@storybook/react-vite** — component workshop, with **@storybook/addon-vitest** and
-  **@storybook/addon-a11y**.
+- ✅ **Storybook** + **@storybook/react-vite** — component workshop, with **@storybook/addon-vitest** and
+  **@storybook/addon-a11y** running every story as a test in headless Chromium.
 - ◻️ **@axe-core/playwright** — automated accessibility checks in Playwright/e2e.
 
 ## Core libraries

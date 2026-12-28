@@ -7,7 +7,7 @@
       "ignoreDependencies": ["rulesync"]
     },
     "apps/hoa": {
-      "entry": ["src/routes/**/*.tsx"],
+      "entry": ["src/routes/**/*.tsx", ".storybook/vitest.config.ts"],
       "ignoreIssues": {
         "src/components/ui/**": ["exports", "files"],
         "src/lib/utils.ts": ["files"]
